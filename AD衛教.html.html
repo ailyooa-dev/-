@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面對早期阿茲海默病</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Noto Sans TC 繁體中文字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* 莫蘭迪配色系統變數 */
+    :root {
+      --bg-cream: #F3EFEA;        /* 暖米色底 */
+      --bg-card: #FFFFFF;         /* 純白卡片底 */
+      --bg-beige: #E8DFD5;        /* 淺駝色區塊 */
+      --color-terracotta: #B66A5A;/* 磚紅主色 */
+      --color-sage: #5E7D78;      /* 莫蘭迪灰綠 */
+      --color-slate: #4D6A82;     /* 霧藍色 */
+      --color-mustard: #D5A048;   /* 芥末黃 */
+      --text-dark: #2B303A;       /* 深灰黑文字 */
+      --text-muted: #525966;      /* 次要說明文字 */
+      --base-font-size: 20px;     /* 預設標準大字 20px */
+    }
+
+    /* 特大字體模式 24px */
+    body.large-text {
+      --base-font-size: 24px;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-size: var(--base-font-size);
+      line-height: 1.75;
+      transition: font-size 0.2s ease;
+    }
+
+    /* 自訂顏色輔助樣式 */
+    .bg-cream { background-color: var(--bg-cream); }
+    .bg-beige { background-color: var(--bg-beige); }
+    .bg-terracotta { background-color: var(--color-terracotta); }
+    .bg-sage { background-color: var(--color-sage); }
+    .bg-slate-morandi { background-color: var(--color-slate); }
+    .bg-mustard { background-color: var(--color-mustard); }
+
+    .text-terracotta { color: var(--color-terracotta); }
+    .text-sage { color: var(--color-sage); }
+    .text-slate-morandi { color: var(--color-slate); }
+    .text-mustard { color: var(--color-mustard); }
+    .text-muted { color: var(--text-muted); }
+
+    .border-terracotta { border-color: var(--color-terracotta); }
+    .border-sage { border-color: var(--color-sage); }
+    .border-slate-morandi { border-color: var(--color-slate); }
+    .border-mustard { border-color: var(--color-mustard); }
+
+    /* 字體切換按鈕狀態 */
+    .font-btn {
+      border: 2px solid var(--color-sage);
+      background-color: #FFFFFF;
+      color: var(--color-sage);
+      transition: all 0.2s ease;
+    }
+    .font-btn.active {
+      background-color: var(--color-sage);
+      color: #FFFFFF;
+    }
+
+    /* 封面漸層背景 */
+    .hero-bg {
+      background: linear-gradient(135deg, #EAD7CE 0%, #DFC6BA 100%);
+    }
+  </style>
+</head>
+<body class="pb-16 antialiased">
+
+  <!-- 1. 頂部固定導覽列：僅右側放置兩個字體切換按鈕，左側空白 -->
+  <nav class="sticky top-0 z-50 w-full bg-[#F3EFEA]/95 backdrop-blur-md border-b-2 border-[#DCD3C9] px-5 py-3 flex justify-end items-center">
+    <div class="flex gap-2">
+      <button id="btn-normal" type="button" onclick="setFontSize('normal')" class="font-btn active px-4 py-1.5 rounded-full font-bold text-[0.85em] cursor-pointer shadow-sm">
+        標準大字
+      </button>
+      <button id="btn-large" type="button" onclick="setFontSize('large')" class="font-btn px-4 py-1.5 rounded-full font-bold text-[0.85em] cursor-pointer shadow-sm">
+        特大字體
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-[860px] mx-auto px-4 sm:px-6 pt-6 space-y-8">
+
+    <!-- 2. 封面區（Hero）：無任何標籤（badge） -->
+    <header class="hero-bg rounded-3xl px-6 sm:px-10 py-10 sm:py-12 text-center shadow-md">
+      <h1 class="text-[1.75em] font-black text-[#2B303A] leading-tight mb-4">
+        面對早期阿茲海默病<br>我們可以做什麼選擇？
+      </h1>
+      <p class="text-[1.05em] text-[#3E3A37] max-w-[650px] mx-auto leading-relaxed">
+        從認識病程、了解新藥治療到檢查流程，用最淺顯易懂的方式陪您與醫療團隊一起討論，為家人做出最適合的決定。
+      </p>
+    </header>
+
+    <!-- 3. 第一部分：認識疾病進程 -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
+      <span class="inline-block bg-terracotta text-white px-4 py-1 rounded-full text-[0.85em] font-bold mb-3">
+        認識疾病進程
+      </span>
+      <h2 class="text-[1.45em] font-bold text-[#2B303A] mb-2 leading-snug">
+        一、阿茲海默病的 5 個階段
+      </h2>
+      <p class="text-[0.95em] text-muted mb-6">
+        這是一種會隨時間慢慢進展的腦部疾病，越早發現，能選擇的治療方式越多。
+      </p>
+
+      <!-- 5 個階段列表 -->
+      <div class="space-y-3.5 mb-6">
+        <!-- 階段 1 -->
+        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#F4F7F6] border-2 border-transparent">
+          <div class="w-11 h-11 rounded-full bg-terracotta text-white font-extrabold flex items-center justify-center shrink-0 text-[1.1em]">
+            1
+          </div>
+          <div>
+            <h3 class="text-[1.12em] font-bold text-[#2B303A] mb-0.5">臨床前期</h3>
+            <p class="text-[0.92em] text-muted">腦部開始有細微變化，但日常生活完全正常，還沒有明顯症狀。</p>
+          </div>
+        </div>
+
+        <!-- 階段 2（芥末黃框醒目標示） -->
+        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#FFF9EB] border-2 border-mustard">
+          <div class="w-11 h-11 rounded-full bg-sage text-white font-extrabold flex items-center justify-center shrink-0 text-[1.1em]">
+            2
+          </div>
+          <div>
+            <h3 class="text-[1.12em] font-bold text-[#2B303A] mb-0.5">輕度認知障礙（早期黃金期）</h3>
+            <p class="text-[0.92em] text-muted">開始覺得記性變差、偶爾忘東忘西，但生活大多還能自理。</p>
+          </div>
+        </div>
+
+        <!-- 階段 3（芥末黃框醒目標示） -->
+        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#FFF9EB] border-2 border-mustard">
+          <div class="w-11 h-11 rounded-full bg-sage text-white font-extrabold flex items-center justify-center shrink-0 text-[1.1em]">
+            3
+          </div>
+          <div>
+            <h3 class="text-[1.12em] font-bold text-[#2B303A] mb-0.5">輕度阿茲海默病（早期黃金期）</h3>
+            <p class="text-[0.92em] text-muted">記憶力與判斷力明顯影響到日常工作或理財，需要家人適時提醒。</p>
+          </div>
+        </div>
+
+        <!-- 階段 4 -->
+        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#F4F7F6] border-2 border-transparent">
+          <div class="w-11 h-11 rounded-full bg-sage text-white font-extrabold flex items-center justify-center shrink-0 text-[1.1em]">
+            4
+          </div>
+          <div>
+            <h3 class="text-[1.12em] font-bold text-[#2B303A] mb-0.5">中度阿茲海默病</h3>
+            <p class="text-[0.92em] text-muted">穿衣、洗澡或外出開始需要家人協助，以症狀控制與照顧支持為主。</p>
+          </div>
+        </div>
+
+        <!-- 階段 5 -->
+        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#F4F7F6] border-2 border-transparent">
+          <div class="w-11 h-11 rounded-full bg-sage text-white font-extrabold flex items-center justify-center shrink-0 text-[1.1em]">
+            5
+          </div>
+          <div>
+            <h3 class="text-[1.12em] font-bold text-[#2B303A] mb-0.5">重度阿茲海默病</h3>
+            <p class="text-[0.92em] text-muted">生活起居完全依賴他人照顧，重點在於維持舒適與生活品質。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部芥末黃重點框 -->
+      <div class="bg-[#FFF4D8] border-2 border-mustard rounded-2xl p-5 flex flex-col sm:flex-row items-start gap-3.5">
+        <span class="bg-mustard text-white font-extrabold px-3 py-1 rounded-xl shrink-0 text-[0.9em]">
+          治療黃金期
+        </span>
+        <div class="text-[0.95em]">
+          <strong class="font-bold text-[#2B303A]">為什麼要把握「第 2 與第 3 階段」？</strong><br>
+          目前台灣核准的「病程改善治療（標靶新藥）」，<strong class="font-bold">只適用於輕度認知障礙與輕度阿茲海默病</strong>。若進展到中重度就無法使用了。
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 第二部分：治療選擇與效益 -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
+      <span class="inline-block bg-terracotta text-white px-4 py-1 rounded-full text-[0.85em] font-bold mb-3">
+        治療選擇與效益
+      </span>
+      <h2 class="text-[1.45em] font-bold text-[#2B303A] mb-2 leading-snug">
+        二、治療怎麼選？幫助有多大？
+      </h2>
+      <p class="text-[0.95em] text-muted mb-6">
+        目前的藥物雖然還無法讓疾病完全停住或變回年輕狀態，但口服藥能幫助「穩住症狀」，針劑新藥能幫家人「踩煞車」。
+      </p>
+
+      <div class="space-y-5">
+        <!-- 卡片 1：口服藥 -->
+        <div class="border-2 border-[#E2DDD5] rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-full bg-slate-morandi text-white font-extrabold flex items-center justify-center shrink-0">
+              1
+            </span>
+            <h3 class="text-[1.18em] font-bold text-[#2B303A] leading-snug">
+              傳統症狀控制治療（口服藥：乙醯膽鹼酯酶抑制劑，如 Donepezil（愛憶欣）、Rivastigmine、Galantamine）
+            </h3>
+          </div>
+          <p class="mb-3">增加大腦中負責記憶與學習的傳導物質（乙醯膽鹼），改善或穩定目前的記憶、專注力與行為症狀。</p>
+          <div class="bg-[#F3F7FA] border-l-[6px] border-slate-morandi p-4 rounded-r-xl">
+            <span class="font-extrabold text-slate-morandi block mb-1 text-[0.92em]">簡單來說：</span>
+            像幫車子加油、潤滑引擎，讓現在運作得順暢一點，但無法阻止零件繼續老化。
+          </div>
+        </div>
+
+        <!-- 卡片 2：針劑標靶藥物 -->
+        <div class="border-2 border-slate-morandi bg-[#F8FAFC] rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-full bg-terracotta text-white font-extrabold flex items-center justify-center shrink-0">
+              2
+            </span>
+            <h3 class="text-[1.18em] font-bold text-[#2B303A] leading-snug">
+              病程改善治療（針劑：DMT 抗類澱粉蛋白標靶藥物，如 Lecanemab（Leqembi／樂意保）、Donanemab（Kisunla／欣智樂））
+            </h3>
+          </div>
+          <p class="mb-3">直接結合並清除大腦裡堆積的「類澱粉蛋白斑塊」，目標是延緩退化速度約 2–3 成。</p>
+          <div class="bg-[#FDF6F5] border-l-[6px] border-terracotta p-4 rounded-r-xl">
+            <span class="font-extrabold text-terracotta block mb-1 text-[0.92em]">簡單來說：</span>
+            像派清潔隊去大腦清除壞蛋白垃圾，幫忙「踩煞車」，讓退化的斜坡變緩。
+          </div>
+        </div>
+      </div>
+
+      <!-- 響應式比較表格 -->
+      <div class="mt-8">
+        <h3 class="text-[1.2em] font-bold text-[#2B303A] mb-3 flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-sage rounded-full inline-block shrink-0"></span>
+          口服（乙醯膽鹼酯酶抑制劑）vs. 針劑（標靶治療）比較表
+        </h3>
+        <div class="overflow-x-auto rounded-2xl border-2 border-[#E2DDD5] shadow-sm">
+          <table class="w-full min-w-[680px] text-left border-collapse text-[0.9em]">
+            <thead>
+              <tr class="bg-sage text-white">
+                <th class="p-3.5 sm:p-4 font-bold w-[22%] border-b-2 border-[#4B6661]">比較項目</th>
+                <th class="p-3.5 sm:p-4 font-bold w-[39%] border-b-2 border-[#4B6661] border-l border-white/20">口服藥：乙醯膽鹼酯酶抑制劑</th>
+                <th class="p-3.5 sm:p-4 font-bold w-[39%] border-b-2 border-[#4B6661] border-l border-white/20">針劑：抗類澱粉蛋白標靶治療（DMT）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2DDD5] text-[#2B303A]">
+              <tr class="bg-white">
+                <td class="p-3.5 sm:p-4 font-bold bg-[#F7F4F0] text-sage">治療定位</td>
+                <td class="p-3.5 sm:p-4 border-l border-[#E2DDD5]">症狀控制治療<br><span class="text-[0.85em] text-muted">（Donepezil／愛憶欣、Rivastigmine、Galantamine）</span></td>
+                <td class="p-3.5 sm:p-4 border-l border-[#E2DDD5]">病程改善治療<br><span class="text-[0.85em] text-muted">（Lecanemab／樂意保、Donanemab／欣智樂）</span></td>
+              </tr>
+              <tr class="bg-[#FAF8F5]">
+                <td class="p-3.5 sm:p-4 font-bold bg-[#F1ECE6] text-sage">簡單比喻</td>
+                <td class="p-3.5 sm:p-4 border-l border-[#E2DDD5]">像幫車子加油、潤滑引擎，讓現在運作順暢，但無法阻止老化</td>
+                <td class="p-3.5 sm:p-4 border-l border-[#E2DDD5]">像派清潔隊清除壞蛋白垃圾，幫忙踩煞車，讓退化斜坡變緩</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3.5 sm:p-4 font-bold bg-[#F7F4F0] text-sage">作用機轉</td>
+                <td class="p-3.5 sm:p-4 border-l border-[#E2DDD5]">增加大腦傳導物質（乙醯膽鹼），讓神經訊號傳得更順</td>
+                <td class="p-3.5 sm:p-4 border-l border-[#E2DDD5]">直接結合並清除大腦中的「類澱粉蛋白斑塊」</td>
+      <!-- 臨床實證：18 個月退化分數變化（CDR-SB） -->
+      <div class="mt-8 bg-[#FAF8F5] border-2 border-[#E2DDD5] rounded-2xl p-5 sm:p-6 shadow-sm">
+        <h3 class="text-[1.2em] font-bold text-[#2B303A] mb-2 flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-terracotta rounded-full inline-block shrink-0"></span>
+          臨床實證：18 個月退化分數變化（CDR-SB）
+        </h3>
+        <p class="text-[0.9em] text-muted mb-4">
+          CDR-SB 分數越高代表退化越嚴重；<strong class="text-[#2B303A]">數值增加越少，代表「踩煞車」延緩退化的效果越好</strong>。
+        </p>
+
+        <!-- 響應式內嵌 SVG 實證數據圖 -->
+        <div class="w-full bg-white rounded-xl border border-[#E2DDD5] p-2 sm:p-4 overflow-hidden">
+          <svg viewBox="0 0 700 420" class="w-full h-auto block" role="img" aria-label="臨床實證：18個月CDR-SB退化分數變化圖">
+            <!-- 水平網格線與 Y 軸刻度 (0.0 到 2.5 分，每 0.5 分一格，y從 340 到 90，每 0.5 分 = 50px) -->
+            <g stroke="#EFEAE4" stroke-width="1.5">
+              <line x1="78" y1="340" x2="660" y2="340" stroke="#525966" stroke-width="2" />
+              <line x1="78" y1="290" x2="660" y2="290" />
+              <line x1="78" y1="240" x2="660" y2="240" />
+              <line x1="78" y1="190" x2="660" y2="190" />
+              <line x1="78" y1="140" x2="660" y2="140" />
+              <line x1="78" y1="90" x2="660" y2="90" />
+            </g>
+
+            <!-- Y 軸 -->
+            <line x1="78" y1="340" x2="78" y2="62" stroke="#525966" stroke-width="2" />
+            <text x="66" y="345" text-anchor="end" fill="#525966" font-size="15" font-weight="600">0.0</text>
+            <text x="66" y="295" text-anchor="end" fill="#525966" font-size="15" font-weight="600">0.5</text>
+            <text x="66" y="245" text-anchor="end" fill="#525966" font-size="15" font-weight="600">1.0</text>
+            <text x="66" y="195" text-anchor="end" fill="#525966" font-size="15" font-weight="600">1.5</text>
+            <text x="66" y="145" text-anchor="end" fill="#525966" font-size="15" font-weight="600">2.0</text>
+            <text x="66" y="95" text-anchor="end" fill="#525966" font-size="15" font-weight="600">2.5</text>
+            <text x="20" y="45" fill="#2B303A" font-size="16" font-weight="700">退化分數增加量（CDR-SB，越低越好 ↓）</text>
+
+            <!-- 左側區塊：TRAILBLAZER-ALZ 2（Donanemab / 欣智樂） -->
+            <g>
+              <rect x="96" y="54" width="265" height="30" rx="8" fill="#F7F4F0" />
+              <text x="228.5" y="75" text-anchor="middle" fill="#2B303A" font-size="15" font-weight="800">TRAILBLAZER-ALZ 2（欣智樂）</text>
+
+              <!-- 整體族群：安慰劑組 2.42 分 (y = 340 - 242 = 98) -->
+              <rect x="115" y="98" width="50" height="242" rx="6" fill="#A0A8B0" />
+              <text x="140" y="91" text-anchor="middle" fill="#525966" font-size="15" font-weight="800">2.42</text>
+              <!-- 整體族群：治療組 1.72 分 (y = 340 - 172 = 168) -->
+              <rect x="171" y="168" width="50" height="172" rx="6" fill="#B66A5A" />
+              <text x="196" y="161" text-anchor="middle" fill="#B66A5A" font-size="15" font-weight="800">1.72</text>
+              <rect x="128" y="294" width="80" height="24" rx="12" fill="#FFF4D8" stroke="#D5A048" stroke-width="1.5" />
+              <text x="168" y="311" text-anchor="middle" fill="#8C5F11" font-size="13" font-weight="800">減緩 29%</text>
+              <text x="168" y="366" text-anchor="middle" fill="#2B303A" font-size="14" font-weight="700">整體族群</text>
+              <text x="168" y="386" text-anchor="middle" fill="#525966" font-size="12">（0→18個月）</text>
+
+              <!-- 低/中 Tau 族群：安慰劑組 1.88 分 (y = 340 - 188 = 152) -->
+              <rect x="242" y="152" width="50" height="188" rx="6" fill="#A0A8B0" />
+              <text x="267" y="145" text-anchor="middle" fill="#525966" font-size="15" font-weight="800">1.88</text>
+              <!-- 低/中 Tau 族群：治療組 1.16 分 (y = 340 - 116 = 224) -->
+              <rect x="298" y="224" width="50" height="116" rx="6" fill="#B66A5A" />
+              <text x="323" y="217" text-anchor="middle" fill="#B66A5A" font-size="15" font-weight="800">1.16</text>
+              <rect x="255" y="294" width="80" height="24" rx="12" fill="#FFF4D8" stroke="#D5A048" stroke-width="1.5" />
+              <text x="295" y="311" text-anchor="middle" fill="#8C5F11" font-size="13" font-weight="800">減緩 36%</text>
+              <text x="295" y="366" text-anchor="middle" fill="#2B303A" font-size="14" font-weight="700">低/中 Tau 族群</text>
+              <text x="295" y="386" text-anchor="middle" fill="#525966" font-size="12">（0→18個月）</text>
+            </g>
+
+            <!-- 中央分隔虛線 -->
+            <line x1="382" y1="60" x2="382" y2="390" stroke="#DCD3C9" stroke-width="2" stroke-dasharray="6 5" />
+
+            <!-- 右側區塊：Clarity AD（Lecanemab / 樂意保）折線趨勢對比 (0, 6, 12, 18 個月) -->
+            <g>
+              <rect x="404" y="54" width="256" height="30" rx="8" fill="#F3F7FA" />
+              <text x="532" y="75" text-anchor="middle" fill="#2B303A" font-size="15" font-weight="800">Clarity AD（樂意保）折線變化</text>
+
+              <!-- X 軸時間刻度點：0月=425, 6月=495, 12月=565, 18月=635 -->
+              <line x1="425" y1="340" x2="425" y2="346" stroke="#525966" stroke-width="2" />
+              <line x1="495" y1="340" x2="495" y2="346" stroke="#525966" stroke-width="2" />
+              <line x1="565" y1="340" x2="565" y2="346" stroke="#525966" stroke-width="2" />
+              <line x1="635" y1="340" x2="635" y2="346" stroke="#525966" stroke-width="2" />
+              <text x="425" y="366" text-anchor="middle" fill="#525966" font-size="14" font-weight="600">0月</text>
+              <text x="495" y="366" text-anchor="middle" fill="#525966" font-size="14" font-weight="600">6月</text>
+              <text x="565" y="366" text-anchor="middle" fill="#525966" font-size="14" font-weight="600">12月</text>
+              <text x="635" y="366" text-anchor="middle" fill="#525966" font-size="14" font-weight="600">18月</text>
+
+              <!-- 安慰劑組折線：0 → 0.45 → 1.02 → 1.66 分 (y: 340, 295, 238, 174) -->
+              <polyline points="425,340 495,295 565,238 635,174" fill="none" stroke="#8A929A" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="425" cy="340" r="5" fill="#8A929A" />
+              <circle cx="495" cy="295" r="4.5" fill="#8A929A" />
+              <circle cx="565" cy="238" r="4.5" fill="#8A929A" />
+              <circle cx="635" cy="174" r="6" fill="#8A929A" stroke="#FFFFFF" stroke-width="2" />
+              <text x="635" y="160" text-anchor="middle" fill="#525966" font-size="15" font-weight="800">1.66</text>
+
+              <!-- 樂意保治療組折線：0 → 0.32 → 0.72 → 1.21 分 (y: 340, 308, 268, 219) -->
+              <polyline points="425,340 495,308 565,268 635,219" fill="none" stroke="#4D6A82" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="425" cy="340" r="5" fill="#4D6A82" />
+              <circle cx="495" cy="308" r="4.5" fill="#4D6A82" />
+              <circle cx="565" cy="268" r="4.5" fill="#4D6A82" />
+              <circle cx="635" cy="219" r="6" fill="#4D6A82" stroke="#FFFFFF" stroke-width="2" />
+              <text x="635" y="242" text-anchor="middle" fill="#4D6A82" font-size="15" font-weight="800">1.21</text>
+
+              <!-- 減緩 27% 標籤 -->
+              <rect x="492" y="114" width="118" height="32" rx="14" fill="#FFF4D8" stroke="#D5A048" stroke-width="1.8" />
+              <text x="551" y="135" text-anchor="middle" fill="#8C5F11" font-size="14" font-weight="800">退化減緩 27%</text>
+              <line x1="595" y1="146" x2="628" y2="196" stroke="#D5A048" stroke-width="1.8" stroke-dasharray="4 3" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 清晰大字體圖例 -->
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.9em]">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-sm bg-[#A0A8B0] inline-block shrink-0"></span>
+            <span class="font-bold text-[#525966]">安慰劑組（未用標靶藥）</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-sm bg-terracotta inline-block shrink-0"></span>
+            <span class="font-bold text-terracotta">Donanemab（欣智樂）</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-sm bg-slate-morandi inline-block shrink-0"></span>
+            <span class="font-bold text-slate-morandi">Lecanemab（樂意保）</span>
+          </div>
+        </div>
+
+        <!-- 口服藥（愛憶欣等）對比說明框 -->
+        <div class="mt-5 bg-[#F3F7FA] border-l-[6px] border-slate-morandi p-4 rounded-r-xl text-[0.92em]">
+          <span class="font-extrabold text-slate-morandi block mb-1">口服藥（愛憶欣等）的退化曲線與針劑有什麼不同？</span>
+          目前無單一大型試驗將口服藥與針劑頭對頭比較；長期臨床觀察顯示，口服藥在前 3～6 個月能略微穩定或改善症狀，但之後仍會維持與未用藥者平行的速度退化。
+        </div>
+
+        <!-- 資料來源與免責提醒 -->
+        <p class="mt-4 text-[0.8em] text-muted leading-relaxed">
+          資料來源：2023 年《NEJM》（Clarity AD）與《JAMA》（TRAILBLAZER-ALZ 2）18 個月第三期臨床試驗。註：兩項針劑試驗的受試者基準條件不同，數據不可直接互相比較；實際療效因人而異。
+        </p>
+      </div>
+
+      <!-- 給家屬的 3 個好懂重點 -->
+      <div class="mt-6 bg-beige border-2 border-[#D5C9BC] rounded-2xl p-5 sm:p-6">
+        <h3 class="text-[1.15em] font-extrabold text-[#2B303A] mb-3.5 flex items-center gap-2">
+          <span class="inline-block bg-mustard text-white text-[0.8em] font-bold px-2.5 py-0.5 rounded-lg">重點整理</span>
+          給家屬的 3 個好懂重點
+        </h3>
+        <ul class="space-y-3 text-[0.95em]">
+          <li class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-sage text-white font-bold flex items-center justify-center shrink-0 mt-0.5 text-[0.85em]">1</span>
+            <div>
+              <strong class="font-bold text-[#2B303A]">不是「二選一」的關係：</strong>
+              打了標靶針劑後，通常仍可以繼續吃原本的口服藥。針劑負責「清垃圾、減慢退化」，口服藥負責「維持現在的神經傳導效率」。
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-sage text-white font-bold flex items-center justify-center shrink-0 mt-0.5 text-[0.85em]">2</span>
+            <div>
+              <strong class="font-bold text-[#2B303A]">口服藥門檻低、針劑門檻高：</strong>
+              口服藥多數健保可給付、在家吃藥方便；針劑屬於高單價標靶藥物，不僅需要自費，且必須在「早期黃金期」並確認腦部有類澱粉蛋白堆積才能使用。
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-sage text-white font-bold flex items-center justify-center shrink-0 mt-0.5 text-[0.85em]">3</span>
+            <div>
+              <strong class="font-bold text-[#2B303A]">期望值要正確：</strong>
+              兩者目前都無法讓阿茲海默病完全停住或變回沒生病前的狀態，治療的共同目標都是「讓家人維持尊嚴與自理能力更久一點」。
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 第三部分：檢查 ＋ 一起決定 -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
+      <span class="inline-block bg-slate-morandi text-white px-4 py-1 rounded-full text-[0.85em] font-bold mb-3">
+        檢查 ＋ 一起決定
+      </span>
+      <h2 class="text-[1.45em] font-bold text-[#2B303A] mb-2 leading-snug">
+        三、使用標靶新藥前，要經過哪 4 關檢查？
+      </h2>
+      <p class="text-[0.95em] text-muted mb-6">
+        不是每位患者都適合使用標靶藥物，醫師會透過以下 4 項檢查為安全把關：
+      </p>
+
+      <div class="space-y-4">
+        <!-- 第 1 關 -->
+        <div class="bg-[#F8F9FA] rounded-2xl p-5 border-l-[6px] border-slate-morandi">
+          <div class="text-[1.15em] font-extrabold text-slate-morandi mb-1.5">
+            第 1 關：認知功能評估
+          </div>
+          <p>透過問答與測驗，確認患者目前是否處於「早期（輕度認知障礙或輕度阿茲海默病）」的治療黃金期。</p>
+        </div>
+
+        <!-- 第 2 關 -->
+        <div class="bg-[#F8F9FA] rounded-2xl p-5 border-l-[6px] border-slate-morandi">
+          <div class="text-[1.15em] font-extrabold text-slate-morandi mb-1.5">
+            第 2 關：類澱粉蛋白檢測（Amyloid PET 或 CSF）
+          </div>
+          <p class="mb-3">確認大腦裡是不是真的堆積了「類澱粉蛋白斑塊」。</p>
+          <div class="bg-[#F3F7FA] border-l-[6px] border-slate-morandi p-4 rounded-r-xl">
+            <span class="font-extrabold text-slate-morandi block mb-1 text-[0.92em]">簡單來說：</span>
+            抽脊髓液或做腦部正子攝影，就像先確認家裡真的有這種垃圾，才需要派專門的清潔隊進場。
+          </div>
+        </div>
+
+        <!-- 第 3 關 -->
+        <div class="bg-[#F8F9FA] rounded-2xl p-5 border-l-[6px] border-slate-morandi">
+          <div class="text-[1.15em] font-extrabold text-slate-morandi mb-1.5">
+            第 3 關：腦部核磁共振（MRI）
+          </div>
+          <p>先拍一張詳細的腦部底片，確認沒有其他腦血管問題，並作為日後治療期間追蹤比對的基準。</p>
+        </div>
+
+        <!-- 第 4 關 -->
+        <div class="bg-[#F8F9FA] rounded-2xl p-5 border-l-[6px] border-slate-morandi">
+          <div class="text-[1.15em] font-extrabold text-slate-morandi mb-1.5">
+            第 4 關：APOEε4 基因檢測
+          </div>
+          <p>抽血檢查基因型別，用來評估患者適不適合治療，以及未來發生副作用的風險高低。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 第四部分：治療安全性 -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
+      <span class="inline-block bg-terracotta text-white px-4 py-1 rounded-full text-[0.85em] font-bold mb-3">
+        治療安全性
+      </span>
+      <h2 class="text-[1.45em] font-bold text-[#2B303A] mb-2 leading-snug">
+        四、使用標靶藥物可能的副作用
+      </h2>
+      <p class="text-[0.95em] text-muted mb-6">
+        治療期間需要定期做 MRI 追蹤，家屬在日常照顧時也可以幫忙留意以下兩種反應：
+      </p>
+
+      <!-- ARIA -->
+      <div class="mb-6">
+        <h3 class="text-[1.15em] font-bold text-[#2B303A] mb-2">
+          1. ARIA（與類澱粉蛋白相關的影像異常）
+        </h3>
+        <p class="mb-4">
+          在清除腦部斑塊的過程中，約有 2 到 3 成患者可能在腦部影像上出現局部暫時性的<strong class="font-bold">腦水腫（ARIA-E）</strong>或<strong class="font-bold">微出血（ARIA-H）</strong>。大多數人沒有感覺，且多數水腫會隨時間自行緩解。
+        </p>
+
+        <!-- 三欄症狀格 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-[#F2F6F9] p-4 rounded-2xl border-t-4 border-slate-morandi">
+            <strong class="block text-slate-morandi font-bold mb-1.5">最常見症狀</strong>
+            <span>頭痛</span>
+          </div>
+          <div class="bg-[#F2F6F9] p-4 rounded-2xl border-t-4 border-slate-morandi">
+            <strong class="block text-slate-morandi font-bold mb-1.5">常見症狀</strong>
+            <span>噁心想吐、意識混亂、走路步態不穩</span>
+          </div>
+          <div class="bg-[#F2F6F9] p-4 rounded-2xl border-t-4 border-slate-morandi">
+            <strong class="block text-slate-morandi font-bold mb-1.5">較少見症狀</strong>
+            <span>視覺改變（看東西模糊）、神經或精神相關症狀</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IRR -->
+      <div class="mb-6">
+        <h3 class="text-[1.15em] font-bold text-[#2B303A] mb-2">
+          2. IRR（輸注相關反應）
+        </h3>
+        <p>
+          大多發生在<strong class="font-bold">前 1 到 4 次打點滴輸注時</strong>，可能出現發冷、臉紅、噁心嘔吐、呼吸困難、出汗、頭痛、胸痛或血壓變化。若曾發生過，下次打藥前醫師會先給預防性藥物。
+        </p>
+      </div>
+
+      <!-- 磚紅警示框 -->
+      <div class="bg-[#FBECE9] border-2 border-terracotta rounded-2xl p-5">
+        <h4 class="text-terracotta font-extrabold text-[1.1em] mb-2">
+          家屬重要提醒：什麼時候要立刻聯絡醫院？
+        </h4>
+        <p>
+          治療期間如果發現家人出現<strong class="font-bold">劇烈頭痛、頭暈嘔吐、突然變得迷糊混亂、走路不穩或視力模糊</strong>，請立即通知醫療團隊進行評估，必要時會安排提早做 MRI 檢查。
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. 頁尾免責說明 -->
+    <footer class="text-center text-[0.82em] text-muted px-4 pt-2">
+      本網頁內容整理自「面對早期阿茲海默病」衛教手冊（參考文獻涵蓋 2019–2025 年醫學期刊），僅供衛教溝通參考，無法取代專業醫師診斷；詳細治療計畫請與您的醫療團隊討論評估。
+    </footer>
+
+  </main>
+
+  <script>
+    /**
+     * 切換頁面字體大小（標準大字 20px / 特大字體 24px）
+     * @param {'normal' | 'large'} size
+     */
+    function setFontSize(size) {
+      const body = document.body;
+      const btnNormal = document.getElementById('btn-normal');
+      const btnLarge = document.getElementById('btn-large');
+
+      if (size === 'large') {
+        body.classList.add('large-text');
+        btnLarge.classList.add('active');
+        btnNormal.classList.remove('active');
+      } else {
+        body.classList.remove('large-text');
+        btnNormal.classList.add('active');
+        btnLarge.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
